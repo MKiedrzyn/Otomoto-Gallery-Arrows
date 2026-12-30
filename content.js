@@ -1,9 +1,7 @@
 (() => {
   'use strict';
 
-  // Powiększony podgląd zdjęć istnieje w DOM tylko wtedy, gdy jest otwarty.
-  // Zwykła galeria na stronie aukcji ma własne strzałki, więc przyciski
-  // zawsze szukamy WEWNĄTRZ podglądu, żeby nie reagować poza nim.
+  // Only target controls inside the expanded gallery. The listing has its own arrows.
   const GALLERY = '[data-testid="expanded-gallery"]';
 
   const BUTTONS = {
@@ -42,14 +40,12 @@
     if (isTyping(event.target)) return;
 
     const gallery = document.querySelector(GALLERY);
-    if (!gallery) return; // podgląd zamknięty, nic nie robimy
+    if (!gallery) return; // Ignore key presses while the gallery is closed.
 
     const button = findButton(gallery, event.key);
     if (!button) return;
 
-    // Strzałki nie mają w podglądzie własnej funkcji, ale na wszelki wypadek
-    // przechwytujemy zdarzenie, żeby nie przewinąć zdjęcia dwa razy,
-    // gdyby serwis kiedyś dodał natywną obsługę klawiatury.
+    // Avoid double navigation if the site adds its own keyboard handler.
     event.preventDefault();
     event.stopImmediatePropagation();
     button.click();
