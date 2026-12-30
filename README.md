@@ -2,8 +2,6 @@
 
 Use the left and right arrow keys to browse photos in the expanded gallery on an Otomoto vehicle listing.
 
-![Gallery preview](otomoto-gallery-arrows-demo.gif)
-
 ![Expanded vehicle gallery](https://github.com/user-attachments/assets/bd3cfc34-e960-4c8a-abfb-7f7ac7121866)
 
 ## Install in Chrome
