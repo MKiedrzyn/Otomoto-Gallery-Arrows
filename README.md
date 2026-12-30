@@ -1,53 +1,19 @@
-# ⌨️ Otomoto: strzałki w podglądzie zdjęć
+# Otomoto Gallery Arrows
 
-Rozszerzenie przeglądarki Chrome (i innych przeglądarek na Chromium), które pozwala przewijać zdjęcia w powiększonym podglądzie aukcji na **Otomoto** za pomocą **strzałek w lewo i w prawo** na klawiaturze.
+Use the left and right arrow keys to browse photos in the expanded gallery on an Otomoto vehicle listing.
 
-![Demo](otomoto-gallery-arrows-demo.gif)<img width="1438" height="662" alt="bceda755-1bf1-4e25-bdd4-59ea6a9238d1" src="https://github.com/user-attachments/assets/bd3cfc34-e960-4c8a-abfb-7f7ac7121866" />
+![Gallery preview](otomoto-gallery-arrows-demo.gif)
 
+![Expanded vehicle gallery](https://github.com/user-attachments/assets/bd3cfc34-e960-4c8a-abfb-7f7ac7121866)
 
-## 🔧 Funkcje
+## Install in Chrome
 
-- Strzałka w prawo przechodzi do następnego zdjęcia, strzałka w lewo do poprzedniego.
-- Działa tylko wtedy, gdy powiększony podgląd zdjęć jest otwarty.
-- Nie przeszkadza przy pisaniu w polach tekstowych (wyszukiwarka, formularze).
-- Nie reaguje na strzałki naciśnięte razem z `Shift`, `Ctrl`, `Alt` lub `Cmd`, więc skróty przeglądarki działają bez zmian.
+1. Download or clone the repository. Open **chrome://extensions** and enable **Developer mode**.
+2. Choose **Load unpacked** and select the directory containing [manifest.json](manifest.json).
+3. Reload the Otomoto listing, open a photo in the expanded gallery and press **←** or **→**.
 
-## ⚙️ Jak to działa?
+## Behavior and site access
 
-Skrypt `content.js` jest wstrzykiwany na stronach `otomoto.pl` i nasłuchuje zdarzeń `keydown`. Po naciśnięciu strzałki:
+[content.js](content.js) runs on HTTPS pages at www.otomoto.pl and otomoto.pl. It looks for the navigation controls inside the expanded gallery and clicks the matching button. It ignores modified shortcuts, editable fields and key presses outside the expanded view.
 
-1. Sprawdza, czy użytkownik nie pisze w polu `input`, `textarea`, `select` lub w elemencie `contentEditable`.
-2. Szuka na stronie powiększonego podglądu (`[data-testid="expanded-gallery"]`). Jeśli go nie ma, nic nie robi. Dzięki temu nie koliduje ze zwykłą galerią na stronie aukcji, która ma własne strzałki.
-3. Wewnątrz podglądu znajduje przycisk „Następny obraz" lub „Poprzedni obraz" i symuluje kliknięcie.
-4. Blokuje domyślną obsługę zdarzenia, żeby zdjęcie nie przewinęło się dwa razy, gdyby serwis kiedyś dodał własną obsługę klawiatury.
-
-## 📂 Struktura plików
-
-- `manifest.json` – manifest rozszerzenia zgodny ze specyfikacją Manifest V3.
-- `content.js` – skrypt dodający obsługę klawiatury w podglądzie zdjęć.
-
-## 🛠️ Wymagane uprawnienia
-
-Rozszerzenie **nie wymaga żadnych specjalnych uprawnień** (`permissions`). Skrypt jest uruchamiany wyłącznie na tych adresach:
-
-```
-"matches": [
-  "https://www.otomoto.pl/*",
-  "https://otomoto.pl/*"
-]
-```
-
-## 🚀 Instalacja (tryb deweloperski)
-
-1. Pobierz repozytorium (**Code → Download ZIP**) i rozpakuj je.
-2. Wejdź na `chrome://extensions/`.
-3. Włącz tryb deweloperski (Developer Mode).
-4. Kliknij "Załaduj rozszerzenie bez pakietu" (Load unpacked).
-5. Wskaż folder zawierający pliki `manifest.json` i `content.js`.
-6. Otwórz dowolną aukcję na Otomoto, kliknij zdjęcie, aby otworzyć powiększony podgląd, i przewijaj zdjęcia strzałkami.
-
-## 📌 Uwagi
-
-- Rozszerzenie opiera się na elementach strony Otomoto (`data-testid` oraz `aria-label`). Jeśli serwis zmieni swój kod, selektory w `content.js` (stałe `GALLERY` i `BUTTONS`) mogą wymagać aktualizacji.
-- Po zainstalowaniu odśwież otwarte karty Otomoto, żeby skrypt się załadował.
-- To nieoficjalne rozszerzenie, niepowiązane z Otomoto.
+The script uses test IDs first and falls back to the site’s Polish accessibility labels. If Otomoto changes the gallery markup, check these selectors first.
