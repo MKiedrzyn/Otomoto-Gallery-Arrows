@@ -12,6 +12,6 @@ Use the left and right arrow keys to browse photos in the expanded gallery on an
 
 ## Behavior and site access
 
-[content.js](content.js) runs on HTTPS pages at www.otomoto.pl and otomoto.pl. It looks for the navigation controls inside the expanded gallery and clicks the matching button. It ignores modified shortcuts, editable fields and key presses outside the expanded view.
+[content.js](content.js) runs on HTTPS pages at www.otomoto.pl and otomoto.pl. It looks for the navigation controls inside the expanded gallery and clicks the matching button. The arrows only work when the gallery is open. The extension ignores them if you're typing in a field or holding a modifier key such as Ctrl.
 
-The script uses test IDs first and falls back to the site’s Polish accessibility labels. If Otomoto changes the gallery markup, check these selectors first.
+The script uses test IDs first and falls back to the site’s Polish accessibility labels. If the arrows stop working after a site update, check those selectors first.
