@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Otomoto: strzałki w podglądzie zdjęć",
+  "name": "Otomoto Gallery Arrows",
   "version": "1.0.0",
-  "description": "Pozwala przewijać zdjęcia w powiększonym podglądzie aukcji na Otomoto strzałkami w lewo i w prawo na klawiaturze.",
+  "description": "Use the left and right arrow keys to browse photos in expanded Otomoto galleries.",
   "content_scripts": [
     {
       "matches": [
